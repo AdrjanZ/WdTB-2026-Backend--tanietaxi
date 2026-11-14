@@ -5,10 +5,16 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import pl.wsb.tanietaxi.account.domain.UserAccount;
+import pl.wsb.tanietaxi.fleet.entity.Driver;
+import pl.wsb.tanietaxi.pricing.entity.Tariff;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -39,10 +45,24 @@ public class Ride {
     @Column(name = "rating")
     private Integer rating;
 
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id", nullable = false)
+    private UserAccount passenger;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "tariff_id", nullable = false)
+    private Tariff tariff;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "driver_id")
+    private Driver driver;
+
     protected Ride() {
     }
 
-    public Ride(Route route, BigDecimal price) {
+    public Ride(UserAccount passenger, Tariff tariff, Route route, BigDecimal price) {
+        this.passenger = passenger;
+        this.tariff = tariff;
         this.route = route;
         this.price = price;
         this.status = RideStatus.REQUESTED;
@@ -71,5 +91,17 @@ public class Ride {
 
     public Integer getRating() {
         return rating;
+    }
+
+    public UserAccount getPassenger() {
+        return passenger;
+    }
+
+    public Tariff getTariff() {
+        return tariff;
+    }
+
+    public Driver getDriver() {
+        return driver;
     }
 }

@@ -2,12 +2,24 @@ package pl.wsb.tanietaxi.fleet.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import pl.wsb.tanietaxi.account.domain.UserAccount;
+import pl.wsb.tanietaxi.ride.entity.Ride;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 /** Kierowca przyjmujący kursy. */
 @Entity
@@ -33,6 +45,19 @@ public class Driver {
 
     @Column(name = "active", nullable = false)
     private Boolean active;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id")
+    private UserAccount account;
+
+    @ManyToMany
+    @JoinTable(name = "driver_vehicle",
+            joinColumns = @JoinColumn(name = "driver_id"),
+            inverseJoinColumns = @JoinColumn(name = "vehicle_id"))
+    private Set<Vehicle> vehicles = new HashSet<>();
+
+    @OneToMany(mappedBy = "driver")
+    private List<Ride> rides = new ArrayList<>();
 
     protected Driver() {
     }
@@ -66,5 +91,17 @@ public class Driver {
 
     public Boolean getActive() {
         return active;
+    }
+
+    public UserAccount getAccount() {
+        return account;
+    }
+
+    public Set<Vehicle> getVehicles() {
+        return vehicles;
+    }
+
+    public List<Ride> getRides() {
+        return rides;
     }
 }
