@@ -58,6 +58,8 @@
       <li><b>LAB 01:</b> nazwa projektu (pakiet <code>pl.wsb.tanietaxi</code>, klasa <code>TanieTaxiApplication</code>, <code>artifactId</code>), wersja z numerami indeksów, konta zespołu w <code>data.sql</code>, wizytówka projektu</li>
       <li><b>LAB 02:</b> tabele <code>driver</code> (kierowcy), <code>vehicle</code> (samochody z unikalną rejestracją, liczbą miejsc dla pasażerów i klasą auta), <code>tariff</code> (cennik z klasą auta jako enum), <code>ride</code> (przejazdy ze statusem jako enum i trasą jako klasą wbudowaną <code>Route</code>), dane startowe w <code>data.sql</code></li>
       <li><b>LAB 03:</b> relacje: przejazd → pasażer (<code>user_account</code>), cennik i kierowca; kierowca → jego kursy i konto (1:1); kierowca ↔ auta (wiele-do-wielu, tabela <code>driver_vehicle</code>); repozytorium <code>RideRepository</code>; schemat w <code>SCHEMAT.md</code></li>
+      <li><b>LAB 04:</b> repozytoria dla przejazdów, kierowców, cenników i aut; pytania inwestora: przejazdy według taryfy (P1), kierowcy z przejazdem o statusie (P2), przychód kierowców (P3) z testami</li>
+      <li><b>LAB 05:</b> REST API: <code>/api/rides</code> (lista, zamówienie kursu z ceną z cennika), <code>/api/drivers</code> (kierowca, raport przychodu), <code>/api/vehicles</code> (wyszukiwanie, dodawanie, wycofanie auta); DTO, walidacja, błędy 404 w formacie ProblemDetail</li>
     </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
