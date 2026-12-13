@@ -1,5 +1,11 @@
 package pl.wsb.tanietaxi.fleet.web;
 
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import pl.wsb.tanietaxi.fleet.dto.VehicleCreateDTO;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,6 +26,12 @@ public class VehicleController {
 
     public VehicleController(VehicleService service) {
         this.service = service;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public VehicleResponseDTO create(@Valid @RequestBody VehicleCreateDTO request) {
+        return service.create(request);
     }
 
     @GetMapping("/search")
